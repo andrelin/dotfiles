@@ -49,6 +49,8 @@ Map every alert to what fixes it, then every bot PR to an action:
   With no CI, or CI whose path filters skip every test job, every PR gets that local run (`renovate/stability-days` is not a test).
   Run a clean install (`npm ci`, `uv sync --locked`) as well as the build: a bot's lockfile can drop pinned overrides,
   and a renamed option can type-fail the build while the tests still pass.
+- **A Docker base-image bump:** build the image for the server's platform (`--platform linux/amd64` on a Mac) and start it,
+  checking its health endpoint, not just the binary's version: an arm64 build hid that x86 Node 26 needs libatomic.
 - **Take a baseline on the default branch first.** If it's already broken (a failing `npm ci`, lint debt, no tests),
   fix what blocks installs in a PR of your own, and judge each bump as "no worse than the default branch".
 - **Check the floors a bump moves**: `rangeStrategy: bump` can raise `requires-python` or `engines` past what the docs

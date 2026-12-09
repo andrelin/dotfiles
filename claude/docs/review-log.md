@@ -7,7 +7,7 @@ The forms below are literal: change one and both parsers miss it.
 
 | File | Holds |
 | --- | --- |
-| the plan, `plan-<stem>.md` at the repo root | a `## Review log (<kind>)` section per kind, `<kind>` being `plan` or `code` |
+| the plan, `plan-<stem>.md` at the repo root or in the plans folder a `CLAUDE.md` names | a `## Review log (<kind>)` section per kind, `<kind>` being `plan` or `code` |
 | `plan-<stem>-review-findings-<kind>.md` beside it | every round's verified findings in full, ids `R<round>-<n>` |
 | `plan-review-<branch>.md` (`/` → `-`) | the log of a code review with no plan, and nothing else |
 

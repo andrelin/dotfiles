@@ -14,3 +14,5 @@ and before a task only the user can do.
   Each new attempt starts from the failed one's tree, told what failed; nothing is reverted.
 - **After `git apply -3` of parallel side-worktree patches**, check that each test block appended to a shared test file
   still ends in its own closing line (`});`): blocks appended at the same place share one, and the merge leaves one unclosed.
+- **After a stacked base PR is squash-merged,** merge main into each branch built on it, taking main's side for every file the
+  branch didn't change itself: the squash turns the shared base into add/add conflicts.

@@ -15,7 +15,8 @@ column (unstaged or untracked), never staged paths.
 
 ## Before the first task
 
-- **Only a reviewed plan.** No plan file given, or one that doesn't exist → stop, listing the root's `plan-*.md`.
+- **Only a reviewed plan.** No plan file given, or one that doesn't exist → stop, listing the `plan-*.md` at the repo root
+  and in the plans folder a `CLAUDE.md` above it names.
   Its open `## Review log (plan)` section — not a `closed` one — must end in a `Done (plan):` line; else stop and
   say so. A task already ✅ DONE is skipped on any start.
 - **Approvals,** from the plan's `## Approvals`: a recorded yes is acted on without asking. Anything the run will
@@ -64,6 +65,8 @@ Use `superpowers:subagent-driven-development` (7.0.0) for its loop: per task a f
 - **The review input** replaces `scripts/review-package`, since nothing is committed bar a session-end commit, so `BASE..HEAD` holds only those:
   `git diff -- <paths>` plus the full content of each new file (`git ls-files --others --exclude-standard -- <paths>`),
   written like each brief and report to `<scratchpad>/impl-<task>-*.md`.
+  In a scratchpad shared with sibling agents, prefix every brief, review-input and report file with the issue or plan stem
+  (impl-531-1-brief.md), never a bare task number.
 - **Parallel** (`superpowers:dispatching-parallel-agents`, one message) only for tasks with disjoint Files lists,
   no order between them — neither's **Interfaces** names the other task or a path in its Files list — and scoped
   tests (those its **Tests** names) sharing no build directory (`build/`, `node_modules`). Unsure → in order.

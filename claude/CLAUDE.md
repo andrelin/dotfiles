@@ -70,6 +70,7 @@ quote a colleague's Bokmål verbatim rather than correcting it. Default to Engli
 - **Branches:** cut one from a remote base with `git switch --no-track -c <branch> origin/<base>` and push only with
   `git push -u origin <branch>`: with `push.default = tracking`, a bare push lands on the base branch.
   Chain a switch and the write after it with `&&`.
+  **Remove a worktree and its local branch** once its work merges or is dropped: left behind, they piled up 60 deep in one tree.
 - **Forgejo work:** every task has a Forgejo issue before work starts — not a small chore such as a docs fix — filed with
   `writing-issues` if none exists, and you name the work by its issue and PR numbers, never a plan's task
   numbers: the issue is what colleagues see.

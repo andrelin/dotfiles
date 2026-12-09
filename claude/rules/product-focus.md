@@ -13,3 +13,5 @@ A site finished in two days stayed off the internet for a week while an admin ap
   a prototype or demo gets no plan file and no review rounds; a first release gets one short plan and one review;
   payments, personal data, security and core product data keep the full process.
 - **Infrastructure and tooling must be the shortest path to users**, not a detour; when unsure, ask before building it.
+- **Compare a page as a visitor sees it**, in a browser or a screenshot, never by grepping its HTML: hidden pop-ups and phone
+  layouts hold text that isn't on the page (a "24-hour reply" promise found only in the source, 2026-12-09).

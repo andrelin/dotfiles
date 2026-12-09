@@ -93,6 +93,8 @@ jobs:
               *"is not in your PATH"*) prev="$stripped"; continue ;;
               # Homebrew's cache cleanup, which names packages such as libgpg-error.
               "Removing: "*) prev="$stripped"; continue ;;
+              # A bare formula name in Homebrew's list of outdated formulae (libgpg-error).
+              *[a-z0-9]-error | *[a-z0-9]-error@*) [[ "$stripped" != *" "* ]] && { prev="$stripped"; continue; } ;;
             esac
 
             if echo "$stripped" | grep -qiE '\berror\b|\bfatal\b'; then

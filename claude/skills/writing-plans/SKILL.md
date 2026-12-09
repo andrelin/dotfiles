@@ -5,7 +5,8 @@ description: Read before writing or editing a plan file (plan-*.md, proposal.md,
 
 # Plan files
 
-Any markdown document laying out work to be done — `plan-*.md` at the repo root, `proposal.md`, `roadmap.md`, `migration.md`.
+Any markdown document laying out work to be done — `plan-*.md` at the repo root (or in the plans folder a `CLAUDE.md` above it names),
+`proposal.md`, `roadmap.md`, `migration.md`.
 Identify one by content (numbered changes, sections, a backlog), not by filename.
 These are this user's conventions, not a plugin's plan format: where `superpowers:writing-plans` differs, this wins.
 
@@ -24,7 +25,8 @@ These are this user's conventions, not a plugin's plan format: where `superpower
   Carry its acceptance criteria into the spec.
 - **Claim the work before planning it,** where the tree has a follow-up tracker: if its in-flight file or the issue's
   assignee shows another session or person on it, stop and ask; otherwise record it in flight now (`writing-follow-up-items`).
-- **Name it** `plan-<issue-number>-<slug>.md`, or `plan-<slug>.md` with no issue. At company and customer level, first
+- **Name it** `plan-<issue-number>-<slug>.md`, or `plan-<slug>.md` with no issue, at the repo root unless a `CLAUDE.md` above
+  it names a plans folder (`plans/` beside the clones, finished plans in `plans/done/`). At company and customer level, first
   add `/plan-*.md` to `$(git rev-parse --git-path info/exclude)`; if that fails, stop and say so, writing nothing.
 - **Specific enough to implement without ambiguity:** exact file paths, method signatures, env var names.
   This matters *more* when an agent implements it: the executor works in a fresh context that never saw the

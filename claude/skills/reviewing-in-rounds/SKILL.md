@@ -18,7 +18,8 @@ file, resuming, closing): their formats are literal.
    and stops, with nothing written.
 2. **The level**, from `~/.claude/hooks/work-context.sh level`. At company and customer level, add `/plan-*.md` to
    `$(git rev-parse --git-path info/exclude)` before the first plan or review file is written.
-3. **The name.** A plan not named `plan-*.md` at the repo root is first moved to `plan-<stem>.md` there (a stem
+3. **The name.** A plan not named `plan-*.md` at the repo root, or in the plans folder a `CLAUDE.md` above it names, is
+   first moved to `plan-<stem>.md` there, never out of that folder (a stem
    already starting `plan-` kept as is): `mv` when untracked; when tracked, a copy, and tell the user the original is
    theirs to remove — a staged rename trips `implementing-plans`' clean-tree check.
 4. **The bar, for a guard, parser or other security check:** get it into the spec before round 1 — which forms it
@@ -47,6 +48,9 @@ file, resuming, closing): their formats are literal.
   Where `reviewing-locally` fires too, take only its fetch, never its rebase, which a tree with uncommitted work can't take.
 
 ## A round
+
+In a parallel wave, budget subagents: the 20-agent limit is shared by every session's reviewers,
+so start a round's lenses in two batches rather than letting verifiers fail to launch.
 
 1. **Reviewers:** one fresh Agent per lens of the kind's set, all in parallel, each with `model` set to this
    session's alias (`opus`, `sonnet`, `haiku`; a full model ID passes its family's). Each prompt, and nothing more:

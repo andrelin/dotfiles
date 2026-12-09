@@ -4,6 +4,7 @@ Read at a session end from `~/.claude/skills/implementing-plans/SKILL.md` § *Fi
 when a code review of a plan ends before `Done (code):`: the user asks to wrap up, or the run ends part-way with a report that asks the user nothing.
 Every step needs a plan: a code review with none saves nothing, and the report says so.
 A stop to ask is not a session end.
+"Wrap up" means after the current task finishes: let a running agent or step complete, then save; never stop it mid-way.
 A session killed without a turn saves nothing: the same machine resumes from where the work is, another from the last session end's push.
 
 ## The level

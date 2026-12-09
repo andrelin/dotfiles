@@ -15,9 +15,9 @@ column (unstaged or untracked), never staged paths.
 
 ## Before the first task
 
-- **Only a reviewed plan.** No plan file given, or one that doesn't exist → stop, listing the root's `plan-*.md`.
-  Its open `## Review log (plan)` section — not a `closed` one — must end in a `Done (plan):` line; else stop and
-  say so. A task already ✅ DONE is skipped on any start.
+- **Only a reviewed plan.** No plan file given, or a missing one → stop, listing `plan-*.md` at the repo root and in a named plans folder.
+  Its open `## Review log (plan)` section — not a `closed` one — must end in a `Done (plan):` line; else stop and say so.
+  A task already ✅ DONE is skipped on any start.
 - **Approvals,** from the plan's `## Approvals`: a recorded yes is acted on without asking. Anything the run will
   need that isn't there — a tool permission for the suite, a by-hand step — is asked once, all together, before the
   first task, and recorded there, so the run then goes without stopping for permission.
@@ -44,8 +44,7 @@ Then, in this order:
    Bash tool's `timeout: 600000`; a timeout stops the run as a timeout, never as failing tests. A failure stops the
    run listing the failing tests, with no branch and no `Base:`. No suite: say so in the final report and go on.
 4. **The branch:** the plan file's name minus `plan-` and `.md` (`plan-42-login.md` → `42-login`),
-   `git switch -c <name>`; then `Base: <git rev-parse HEAD>` on its own line, after a blank line, under the plan's
-   status table.
+   `git switch -c <name>`; then `Base: <git rev-parse HEAD>` on its own line, after a blank line, under the plan's status table.
 
 ## Technique from superpowers, rules from here
 
@@ -64,6 +63,7 @@ Use `superpowers:subagent-driven-development` (7.0.0) for its loop: per task a f
 - **The review input** replaces `scripts/review-package`, since nothing is committed bar a session-end commit, so `BASE..HEAD` holds only those:
   `git diff -- <paths>` plus the full content of each new file (`git ls-files --others --exclude-standard -- <paths>`),
   written like each brief and report to `<scratchpad>/impl-<task>-*.md`.
+  In a scratchpad shared with sibling agents, prefix those files with the issue or plan stem (impl-531-1-brief.md), never a bare task number.
 - **Parallel** (`superpowers:dispatching-parallel-agents`, one message) only for tasks with disjoint Files lists,
   no order between them — neither's **Interfaces** names the other task or a path in its Files list — and scoped
   tests (those its **Tests** names) sharing no build directory (`build/`, `node_modules`). Unsure → in order.
